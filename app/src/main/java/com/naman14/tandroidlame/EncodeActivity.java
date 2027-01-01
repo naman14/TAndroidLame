@@ -73,11 +73,17 @@ public class EncodeActivity extends AppCompatActivity {
         encode.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                final Uri uri = inputUri;
+                if (uri == null) {
+                    pickFile.setText("Pick a wav file first");
+                    return;
+                }
+
                 pickFile.setText("Encoding to mp3...");
                 new Thread() {
                     @Override
                     public void run() {
-                        encode();
+                        encode(uri);
                     }
                 }.start();
             }
@@ -106,9 +112,9 @@ public class EncodeActivity extends AppCompatActivity {
     }
 
 
-    private void encode() {
+    private void encode(Uri uri) {
 
-        File input = new File(getRealPathFromURI(inputUri));
+        File input = new File(getRealPathFromURI(uri));
         final File output = new File(Environment.getExternalStorageDirectory() + "/testencode.mp3");
 
         int CHUNK_SIZE = 8192;
